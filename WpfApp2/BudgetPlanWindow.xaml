@@ -1,0 +1,132 @@
+﻿<Window x:Class="BudgetPlannerApp.BudgetPlanWindow"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BudgetPlannerApp" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      mc:Ignorable="d" 
+      WindowStartupLocation="CenterScreen"
+      Height="600" Width="1000"
+      Title="BudgetPlanWindow"
+      WindowStyle="None"
+      Background="GhostWhite">
+
+    <Grid Background="White">
+        <Button ToolTip="Close"  Width="30" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Click="BackButton_Click" Background="#699b2c" Foreground="White">
+            <Button.BorderBrush>
+                <SolidColorBrush Color="#FF707070" Opacity="0"/>
+            </Button.BorderBrush>
+            <Button.Template>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="100">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+            <materialDesign:PackIcon Kind="ArrowBack" Foreground="White" Width="16" Height="16"/>
+        </Button>
+        <StackPanel  Height="80" VerticalAlignment="Top" HorizontalAlignment="Center" Orientation="Horizontal">
+            <materialDesign:PackIcon Kind="CreationOutline" Foreground="#699b2c" Width="25" Height="25" Margin="0 20 20 0" Opacity="0.55"/>
+            <TextBlock FontSize="18" FontWeight="Bold" Width="244" Height="60" Text="Создай свой план бюджета    на месяц" Foreground="#898989" TextWrapping="Wrap" TextAlignment="Center"/>
+            <materialDesign:PackIcon Kind="CreationOutline" Foreground="#699b2c" Width="25" Height="25" Margin="20 20 0 0" Opacity="0.55"/>
+        </StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+
+            <Grid Grid.Column="0" Width="450" Height="450" Margin="20 40 0 0">
+                <Border Background="White" CornerRadius="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Direction="135" ShadowDepth="1" Opacity="0.18" BlurRadius="20"/>
+                    </Border.Effect>
+                </Border>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40 30 0 0">
+                        <TextBlock Text="Начальная дата" FontSize="14" Foreground="#898989"/>
+                        <DatePicker Name="startDatePicker" Width="170" Height="35"  Margin="0 10 0 0"/>
+                    </StackPanel>
+
+                    <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 30 40 0">
+                        <TextBlock Text="Конечная дата" FontSize="14" Foreground="#898989"/>
+                        <DatePicker Name="endDatePicker" Width="170" Height="35" Margin="0 10 0 0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0 130 0 0">
+                        <TextBlock Text="Желаемая сумма дохода в этот период" FontSize="14" Foreground="#898989" />
+                        <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+                            <TextBox Style="{StaticResource CustomTextBoxStyle}" Name="DesiredAmount" Width="320" Height="35"/>
+                        <Border BorderThickness="1.8" BorderBrush="#699b2c" Opacity="0.4" CornerRadius="6" Margin="10 0 0 0">
+                                <TextBlock Text="Br" Height="35" Width="40" TextAlignment="Center" Padding="10" FontWeight="Bold"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0 220 0 0">
+                        <TextBlock Text="Желаемая сумма расходов за этот период" FontSize="14" Foreground="#898989"/>
+                        <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+
+                            <TextBox Style="{StaticResource CustomTextBoxStyle}" Name="DesiredExpense" Width="320" Height="35" />
+                        <Border BorderThickness="1.8" BorderBrush="#699b2c" Opacity="0.4" CornerRadius="6" Margin="10 0 0 0">
+                                <TextBlock Text="Br" Height="35" Width="40" TextAlignment="Center" Padding="10" FontWeight="Bold"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                <Button Style="{StaticResource MainButtonStyle}" Click="SaveButton_Click" Content="Создать" Width="320" Height="35" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="40 0 0 80" Background="#699b2c">
+                </Button>
+            </Grid>
+
+            <Grid Grid.Column="1" Width="450" Height="450" Margin="0 40 20 0">
+                <Border Background="White" CornerRadius="20">
+                    <Border.Effect>
+                        <DropShadowEffect Color="Black" Direction="135" ShadowDepth="1" Opacity="0.18" BlurRadius="20"/>
+                    </Border.Effect>
+                </Border>
+
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40 30 0 0">
+                    <TextBlock Text="Начальная дата" FontSize="12" Foreground="#898989"/>
+                    <DatePicker Name="startDatePicker2" Width="170" Height="35" Margin="0 10 0 0" SelectedDateChanged="DatePicker_SelectedDateChanged"/>
+                </StackPanel>
+
+                <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 30 40 0">
+                    <TextBlock Text="Конечная дата" FontSize="12" Foreground="#898989" />
+                    <DatePicker Name="endDatePicker2" SelectedDateChanged="DatePicker_SelectedDateChanged" Width="170" Height="35" Margin="0 10 0 0"/>
+                </StackPanel>
+
+                <Grid Width="170" Height="100" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40 130 0 0">
+                    <Border Background="#699b2c" CornerRadius="10" Margin="0,0,0,0"/>
+                    <StackPanel Orientation="Vertical" Margin="10">
+                        <TextBlock Text="Доходы по плану:" Foreground="White" FontSize="12" FontWeight="DemiBold"/>
+                        <TextBlock Name="DesireIncomes" Text="" Height="30" Margin="0 10 0 0" FontWeight="Bold" FontSize="20" Foreground="White"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Width="170" Height="100" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="40 0 0 80">
+                    <Border Background="#699b2c" CornerRadius="10"/>
+                    <StackPanel Orientation="Vertical" Margin="10">
+                        <TextBlock Text="Расходы по плану:" Foreground="White" FontWeight="DemiBold" />
+                        <TextBlock Name="DesireExpenses" Text="" Height="30" Margin="0 10 0 0" FontWeight="Bold" FontSize="20" Foreground="White"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Width="170" Height="100" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 130 40 0">
+                    <Border Background="White" CornerRadius="10" BorderBrush="#699b2c" Opacity="0.4" BorderThickness="1"/>
+                    <StackPanel Orientation="Vertical" Margin="10">
+                        <TextBlock Text="Реальный доход:" Foreground="Black" FontWeight="DemiBold"/>
+                        <TextBlock Name="realIncome" Text="" Height="30" Margin="0 10 0 0" FontWeight="Bold" FontSize="20" Foreground="Black"/>
+                    </StackPanel>
+                </Grid>
+
+                <Grid Width="170" Height="100" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0 0 40 80">
+                    <Border Background="White" CornerRadius="10" BorderBrush="#699b2c" Opacity="0.4" BorderThickness="1"/>
+                    <StackPanel Orientation="Vertical" Margin="10">
+                        <TextBlock Text="Реальные расходы:" Foreground="Black" FontWeight="DemiBold"/>
+                        <TextBlock Name="realExpense" Text="" Height="30" Margin="0 10 0 0" FontWeight="Bold" FontSize="20" Foreground="Black"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

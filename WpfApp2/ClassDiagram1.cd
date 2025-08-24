@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="BudgetPlannerApp.Model.BudgetPlan">
+    <Position X="16" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAABEAAAAggAAAAAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>Model\BudgetPlan.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BudgetPlannerApp.Model.BudgetPlannerAppContext">
+    <Position X="13.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAACAAAQAACAAAAAAAAAAAAAACAABAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\BudgetPlannerAppContext.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BudgetPlannerApp.Model.ExpenseCategory">
+    <Position X="15.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\ExpenseCategory.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BudgetPlannerApp.Model.Incomes">
+    <Position X="17.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAACAAAAAAAgAAAAAAAAAAiAAAAAAAAAAAAAIAAAAAA=</HashCode>
+      <FileName>Model\Incomes.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BudgetPlannerApp.Model.Item">
+    <Position X="19.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAQAgAAAIAAAAAAwAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\Item.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BudgetPlannerApp.Model.User">
+    <Position X="21.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAACAQAAAAAAAAA=</HashCode>
+      <FileName>Model\User.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="System.Data.Entity.DbContext" Collapsed="true">
+    <Position X="13.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="System.Object" Collapsed="true">
+    <Position X="16" Y="3.5" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Interface Name="BudgetPlannerApp.Repository.Interface.IBudgetPlanRepository" Collapsed="true">
+    <Position X="3" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Repository\Interface\IBudgetPlanRepository.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="BudgetPlannerApp.Repository.Interface.IExpenseCategoryRepository" Collapsed="true">
+    <Position X="4.75" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAQAAAAAAAAAAAAAQAAAAAAAAAIAAAAAAAA=</HashCode>
+      <FileName>Repository\Interface\IExpenseCategoryRepository.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="BudgetPlannerApp.Repository.Interface.IIncomesRepository" Collapsed="true">
+    <Position X="6.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AgAAAAAAAAAAAAAAAAAAVAIAAgACAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>Repository\Interface\IIncomesRepository.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="BudgetPlannerApp.Repository.Interface.IItemRepository" Collapsed="true">
+    <Position X="8.25" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACABQgAAAAAAAAAEAQAAAAAAAEACAgAACAAAAAQAAAA=</HashCode>
+      <FileName>Repository\Interface\IItemRepository.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="BudgetPlannerApp.Repository.Interface.IUserRepository" Collapsed="true">
+    <Position X="10" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAABAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <FileName>Repository\Interface\IUserRepository.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

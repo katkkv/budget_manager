@@ -1,0 +1,76 @@
+﻿<Window x:Class="BudgetPlannerApp.Register"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen" SizeToContent="Manual" SnapsToDevicePixels="True"
+        AllowsTransparency="True" WindowStyle="None" 
+        Height="540" Width="800">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="D:\WpfApp2\WpfApp2\Consts\ButtonStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="400" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid Background="LightGray">
+            <Image Source="D:\WpfApp2\WpfApp2\img\home.png" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="55*" />
+                <RowDefinition Height="351*" />
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,8,0">
+                <Button Content="_" ToolTip="Minimize"  Width="45" Height="30" Click="ButtonMinimize_Click" Margin="0 0 10 0" Background="#699b2c" Foreground="White">
+                    <Button.BorderBrush>
+                        <SolidColorBrush Color="#FF707070" Opacity="0"/>
+                    </Button.BorderBrush>
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <Button ToolTip="Close"  Width="45" Height="30" Content="X" Click="ButtonClose_Click" Background="#699b2c" Foreground="White">
+                    <Button.BorderBrush>
+                        <SolidColorBrush Color="#FF707070" Opacity="0"/>
+                    </Button.BorderBrush>
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Margin="80,10.4,80,0.4" Grid.Row="1">
+                <Label Content="РЕГИСТРАЦИЯ" Margin="0,4,0,12" HorizontalAlignment="Center"  FontSize="19"></Label>
+                <Label Content="Имя пользователя" Margin="0,4,0,6" HorizontalAlignment="Left"  FontSize="12"></Label>
+                <TextBox Style="{StaticResource CustomTextBoxStyle}"  Name="UserName"  TabIndex="0" TextChanged="UserName_TextChanged" />
+                    <Label Content="Пароль" Margin="0,4,0,6" HorizontalAlignment="Left"  FontSize="12"></Label>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="39*" />
+                            <ColumnDefinition Width="5*" />
+                        </Grid.ColumnDefinitions>
+
+                    <PasswordBox Style="{StaticResource CustomPasswordBoxStyle}" TabIndex="1" KeyDown="OnKeyDownHandler"  Name="PasswordText" PasswordChar="*" Margin="4,1,2,-0.2" Grid.ColumnSpan="2" />
+                    </Grid>
+                    <Grid Margin="0,0,0,8" />
+                <Button Style="{StaticResource MainButtonStyle}" Name="RegisterButton" Content="Зарегистрироваться" TabIndex="2" Click="RegisterButton_Click" >
+                </Button>
+                <Label PreviewMouseDown="Login_Clicked" Content="Уже есть аккаунт? Войти" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
